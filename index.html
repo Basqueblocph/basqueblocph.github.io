@@ -20,6 +20,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/Cinzel-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Lato-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/news/boy-pimple/booth-crew.jpg">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/site.js" defer></script>
 </head>
@@ -45,31 +46,53 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="home" aria-labelledby="hero-title">
-      <img class="holiday-corner" src="assets/photos/holiday-corner.webp" alt="" aria-hidden="true" width="360" height="320">
-      <div class="bokeh" aria-hidden="true"></div>
-      <div class="hero-inner wrap">
-        <div class="hero-copy">
-          <h1 id="hero-title"><span class="title-kicker">A TASTE OF</span><span class="christmas">CHRISTMAS</span></h1>
-          <p class="hero-tagline">Make the season delicious.</p>
-          
-          <p class="hero-description">BURNT BASQUE CHEESECAKE <span aria-hidden="true">·</span> CRAFTED FOR SHARING</p>
-          <div class="order-options hero-options">
-            <a class="button button-gold messenger-link" href="https://m.me/BasqueBlocPH" target="_blank" rel="noopener noreferrer"><span class="msgr-label"><img class="msgr-icon" src="assets/messenger.png" width="20" height="20" alt="" aria-hidden="true">Order via Messenger</span> <span aria-hidden="true">↗</span></a>
-            
-            
+    <section class="cover-slider" id="home" aria-roledescription="carousel" aria-label="Homepage covers">
+      <div class="cover-track">
+        <div class="cover-slide is-active" id="cover-feature" aria-roledescription="slide" aria-label="1 of 2: Boy Pimple features Basque Bloc">
+          <div class="feature-cover">
+            <img class="feature-cover-photo" src="assets/news/boy-pimple/booth-crew.jpg" alt="Four friends smiling at the Basque Bloc night booth, beside the glass display and a Strawberry Cheesecake Cups standee." width="1600" height="1200" fetchpriority="high">
+            <div class="feature-cover-shade" aria-hidden="true"></div>
+            <div class="feature-cover-pin">
+              <div class="feature-cover-copy wrap">
+                <p class="feature-kicker">FEATURED AT FOOD AVENIDA</p>
+                <h1 class="feature-title">Boy Pimple takes a taste of <i>Basque Bloc</i></h1>
+                <p class="feature-dek">The vlogger featured our cheesecake in Tagum — and he went straight to the cream cheese.</p>
+                <a class="button button-gold feature-read" href="news/boy-pimple-feature/">Read the story</a>
+              </div>
+            </div>
           </div>
-          <div class="xmas-countdown" id="xmas-countdown" role="timer" aria-live="off" aria-label="Countdown to Christmas">
-            <p class="cd-label">CHRISTMAS IS IN</p>
-            <div class="cd-boxes"><div class="cd-box"><span class="cd-num" id="cd-days">--</span><span class="cd-unit">Days</span></div><div class="cd-box"><span class="cd-num" id="cd-hours">--</span><span class="cd-unit">Hours</span></div></div>
-            <p class="cd-note" id="cd-note">Reserve your Christmas cheesecake early.</p>
-            <p class="cd-done" id="cd-done" hidden>Merry Christmas from Basque Bloc! 🎄</p>
-          </div>
-          <a class="hero-discover" href="#menu">Explore the flavors <span aria-hidden="true">↓</span></a>
         </div>
-        <figure class="hero-art"><img src="assets/photos/hero-cake.webp" alt="Carlo’s Christmas Basque cheesecake on a dark board, from his supplied cover." width="1122" height="759" fetchpriority="high"></figure>
+        <div class="cover-slide" id="cover-christmas" aria-roledescription="slide" aria-label="2 of 2: A Taste of Christmas" aria-hidden="true">
+          <div class="hero">
+            <img class="holiday-corner" src="assets/photos/holiday-corner.webp" alt="" aria-hidden="true" width="360" height="320">
+            <div class="bokeh" aria-hidden="true"></div>
+            <div class="hero-inner wrap">
+              <div class="hero-copy">
+                <h1 id="hero-title"><span class="title-kicker">A TASTE OF</span><span class="christmas">CHRISTMAS</span></h1>
+                <p class="hero-tagline">Make the season delicious.</p>
+                <p class="hero-description">BURNT BASQUE CHEESECAKE <span aria-hidden="true">·</span> CRAFTED FOR SHARING</p>
+                <div class="order-options hero-options">
+                  <a class="button button-gold messenger-link" href="https://m.me/BasqueBlocPH" target="_blank" rel="noopener noreferrer"><span class="msgr-label"><img class="msgr-icon" src="assets/messenger.png" width="20" height="20" alt="" aria-hidden="true">Order via Messenger</span> <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="xmas-countdown" id="xmas-countdown" role="timer" aria-live="off" aria-label="Countdown to Christmas">
+                  <p class="cd-label">CHRISTMAS IS IN</p>
+                  <div class="cd-boxes"><div class="cd-box"><span class="cd-num" id="cd-days">--</span><span class="cd-unit">Days</span></div><div class="cd-box"><span class="cd-num" id="cd-hours">--</span><span class="cd-unit">Hours</span></div></div>
+                  <p class="cd-note" id="cd-note">Reserve your Christmas cheesecake early.</p>
+                  <p class="cd-done" id="cd-done" hidden>Merry Christmas from Basque Bloc! 🎄</p>
+                </div>
+                <a class="hero-discover" href="#menu">Explore the flavors <span aria-hidden="true">↓</span></a>
+              </div>
+              <figure class="hero-art"><img src="assets/photos/hero-cake.webp" alt="Carlo’s Christmas Basque cheesecake on a dark board, from his supplied cover." width="1122" height="759"></figure>
+            </div>
+          </div>
+        </div>
       </div>
-
+      <div class="cover-dots-wrap">
+        <div class="cover-dots" role="group" aria-label="Choose a cover">
+          <button type="button" class="cover-dot" aria-label="Show the Boy Pimple feature" aria-current="true"></button>
+          <button type="button" class="cover-dot" aria-label="Show Christmas cake orders"></button>
+        </div>
+      </div>
     </section>
 
     <section class="flavors section-space" id="menu" aria-labelledby="flavor-title">

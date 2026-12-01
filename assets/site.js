@@ -133,3 +133,61 @@ const hrs=Math.floor((target-now)/3600e3);const days=Math.floor(hrs/24),rem=hrs%
 d.textContent=days;h.textContent=String(rem).padStart(2,'0');
 box.setAttribute('aria-label',days+' days and '+rem+' hours until Christmas');boxes.hidden=false;done.hidden=true};
 tick();setInterval(tick,60000);})();
+
+(()=>{const root=document.querySelector('.cover-slider');if(!root)return;
+const slides=[...root.querySelectorAll('.cover-slide')];
+const dots=[...root.querySelectorAll('.cover-dot')];
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+const INTERVAL=5500;
+let index=0,timer=null,paused=false;
+function reduced(){return reduce.matches}
+function show(i,user=false){
+  index=(i+slides.length)%slides.length;
+  slides.forEach((slide,n)=>{
+    const on=n===index;
+    slide.classList.toggle('is-active',on);
+    if(on)slide.removeAttribute('aria-hidden');
+    else slide.setAttribute('aria-hidden','true');
+  });
+  dots.forEach((dot,n)=>{
+    if(n===index)dot.setAttribute('aria-current','true');
+    else dot.removeAttribute('aria-current');
+  });
+  if(user)restart();
+}
+function next(){show(index+1)}
+function stop(){if(timer){clearInterval(timer);timer=null}}
+function start(){
+  stop();
+  if(reduced()||paused||document.hidden)return;
+  timer=setInterval(next,INTERVAL);
+}
+function restart(){stop();start()}
+function pause(){paused=true;stop()}
+function resume(){paused=false;start()}
+dots.forEach((dot,n)=>dot.addEventListener('click',()=>show(n,true)));
+root.addEventListener('mouseenter',pause);
+root.addEventListener('mouseleave',resume);
+root.addEventListener('focusin',pause);
+root.addEventListener('focusout',event=>{if(!root.contains(event.relatedTarget))resume()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(!paused)start()});
+reduce.addEventListener('change',()=>{if(reduced())stop();else if(!paused)start()});
+let startX=0,startY=0,tracking=false;
+root.addEventListener('pointerdown',event=>{
+  if(event.pointerType==='mouse'&&event.button!==0)return;
+  tracking=true;startX=event.clientX;startY=event.clientY;pause();
+});
+const endPointer=event=>{
+  if(!tracking)return;tracking=false;
+  const dx=event.clientX-startX,dy=event.clientY-startY;
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))show(index+(dx<0?1:-1),true);
+  else resume();
+};
+root.addEventListener('pointerup',endPointer);
+root.addEventListener('pointercancel',()=>{tracking=false;resume()});
+root.addEventListener('keydown',event=>{
+  if(event.key==='ArrowRight'){event.preventDefault();show(index+1,true)}
+  if(event.key==='ArrowLeft'){event.preventDefault();show(index-1,true)}
+});
+show(0);start();
+})();
