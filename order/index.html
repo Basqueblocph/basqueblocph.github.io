@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en-PH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18241A">
+  <title>Order Ahead — Basque Bloc Cheesecake at Food Avenida</title>
+  <meta name="description" content="Order ahead for 6:30 PM pickup at Stall #12, Prime Tipaz. Pay now and we will have your Basque Bloc Cheesecake ready when we open.">
+  <link rel="canonical" href="https://basqueblocph.github.io/order/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://basqueblocph.github.io/order/">
+  <meta property="og:site_name" content="Basque Bloc Cheesecake">
+  <meta property="og:locale" content="en_PH">
+  <meta property="og:title" content="Order Ahead — Basque Bloc Cheesecake at Food Avenida">
+  <meta property="og:description" content="Order ahead for 6:30 PM pickup at Stall #12, Prime Tipaz. Pay now and we will have your cheesecake ready when we open.">
+  <meta property="og:image" content="https://basqueblocph.github.io/assets/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/CormorantGaramond-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/Lato-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/order.css">
+  <script src="../assets/order.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <a class="logo" href="../" aria-label="Basque Bloc Cheesecake home"><img src="../assets/logo-white.png" alt="The Basque Bloc Cheesecakes" width="98" height="60"></a>
+    <nav aria-label="Main navigation">
+      <a href="../#home">HOME</a>
+      <a href="../#menu">FLAVORS</a>
+      <a href="../#sizes">PRICES</a>
+      <a href="../our-story/">OUR STORY</a>
+      <a href="./" aria-current="page">ORDER AHEAD</a>
+    </nav>
+    <details class="mnav">
+      <summary aria-label="Open menu"><span class="burger" aria-hidden="true"></span></summary>
+      <div class="links">
+        <a href="../#home">HOME</a>
+        <a href="../#menu">FLAVORS</a>
+        <a href="../#sizes">PRICES</a>
+        <a href="../our-story/">OUR STORY</a>
+        <a href="./" aria-current="page">ORDER AHEAD</a>
+      </div>
+    </details>
+  </header>
+
+  <main id="main">
+    <section class="intro" id="intro">
+      <div class="wrap">
+        <p class="kicker">FOOD AVENIDA · STALL #12</p>
+        <h1>Order ahead for pickup</h1>
+        <p class="dek">We are not open yet. Place your order, pay now, and pick up at <span class="nowrap">6:30 PM</span> at Stall #12, Prime Tipaz. Look for OTSU Coffee at the Holiday Giant Christmas Tree.</p>
+        <p class="preview-banner" id="preview-banner" hidden>Preview only — orders are not sent until the Google connection is approved.</p>
+      </div>
+    </section>
+
+    <ol class="stepper" id="stepper" aria-label="Order steps">
+      <li class="is-current" data-step-dot="1"><span class="n">1</span> Order</li>
+      <li data-step-dot="2"><span class="n">2</span> Pay</li>
+      <li data-step-dot="3"><span class="n">3</span> Place</li>
+    </ol>
+
+    <form id="order-form" novalidate>
+      <section class="panel" id="step-1" data-step="1" aria-labelledby="step1-title">
+        <div class="wrap">
+          <h2 id="step1-title">Your order</h2>
+          <p class="lead">Choose what you would like ready at opening. Prices are in Philippine pesos.</p>
+          <ul class="products" id="products"></ul>
+          <p class="total" aria-live="polite">Total <strong id="live-total">₱0</strong></p>
+
+          <h2 class="subhead">Your details</h2>
+          <div class="fields">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Your name">
+
+            <label for="mobile">Mobile number</label>
+            <input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="09XX XXX XXXX">
+
+            <fieldset class="pickup-day">
+              <legend>Pickup day</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="day-mode" value="today" checked> Today</label>
+                <label class="choice"><input type="radio" name="day-mode" value="other"> Another day</label>
+              </div>
+              <label class="date-label" for="pickup-date">Pickup date</label>
+              <input id="pickup-date" name="pickup-date" type="date" required>
+              <p class="hint" id="date-hint"></p>
+            </fieldset>
+
+            <label for="pickup-slot">Pickup time</label>
+            <select id="pickup-slot" name="pickup-slot" required></select>
+            <p class="hint">Pickup opens at <span class="nowrap">6:30 PM</span>. Choose a 15-minute slot.</p>
+
+            <label for="note">Note <span class="optional">(optional)</span></label>
+            <textarea id="note" name="note" rows="3" maxlength="300" placeholder="Allergies, or anything we should know"></textarea>
+          </div>
+
+          <p class="form-error" id="step1-error" role="alert" hidden></p>
+          <button type="button" class="btn" id="to-pay">Continue to payment</button>
+        </div>
+      </section>
+
+      <section class="panel" id="step-2" data-step="2" hidden aria-labelledby="step2-title">
+        <div class="wrap">
+          <h2 id="step2-title">Pay now</h2>
+          <p class="pay-amount">Amount to pay <strong id="pay-amount">₱0</strong></p>
+          <p class="lead">Scan with GCash or any bank app (InstaPay).</p>
+          <figure class="pay-card">
+            <img src="../assets/order/pay-qr.jpg" width="720" height="820" alt="InstaPay payment QR for Donabelle Abellana, MariBank account ending 0119.">
+          </figure>
+          <p class="pay-to"><strong>DONABELLE ABELLANA</strong><span>MariBank ****0119</span></p>
+          <p class="hint">Check that the name on the QR matches before you pay. Keep a screenshot of your payment — you will upload it in the next step.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost" id="back-to-order">Back</button>
+            <button type="button" class="btn" id="to-place">I have paid — continue</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="step-3" data-step="3" hidden aria-labelledby="step3-title">
+        <div class="wrap">
+          <h2 id="step3-title">Place your order</h2>
+          <p class="lead">Review your order, then upload your payment screenshot. Your order is locked in once you place it.</p>
+          <div class="summary" id="summary"></div>
+
+          <label class="upload" for="screenshot">
+            <span class="upload-title">Payment screenshot <span class="required">required</span></span>
+            <span class="upload-box" id="upload-box">
+              <input id="screenshot" name="screenshot" type="file" accept="image/*" required>
+              <span class="upload-cta">Tap to add your payment screenshot</span>
+            </span>
+            <img class="upload-preview" id="upload-preview" alt="Preview of your payment screenshot" hidden>
+          </label>
+          <p class="hint">Use a clear photo of the GCash or bank payment confirmation.</p>
+
+          <p class="form-error" id="step3-error" role="alert" hidden></p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost" id="back-to-pay">Back</button>
+            <button type="submit" class="btn" id="place-order">Place Order</button>
+          </div>
+        </div>
+      </section>
+    </form>
+
+    <section class="panel confirm" id="confirmation" hidden aria-labelledby="confirm-title">
+      <div class="wrap">
+        <p class="kicker">ORDER LOCKED IN</p>
+        <h2 id="confirm-title">Your order is in</h2>
+        <p class="order-no-label">Order number</p>
+        <p class="order-no" id="order-number"></p>
+        <button type="button" class="btn btn-ghost btn-copy" id="copy-number">Copy order number</button>
+        <div class="summary" id="confirm-summary"></div>
+        <p class="lead">Please keep this order number. We will have your order ready at Stall #12, Prime Tipaz. Look for OTSU Coffee.</p>
+        <p class="preview-banner" id="confirm-preview" hidden>Preview only — this order was not sent. No payment was taken from this page.</p>
+        <p class="questions"><a class="questions-link" id="questions-link" href="https://m.me/BasqueBlocPH" target="_blank" rel="noopener noreferrer">Questions? Message us on Messenger</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="../"><img src="../assets/logo-white.png" alt="The Basque Bloc Cheesecakes" width="98" height="60"></a>
+    <p>Stall #12, Prime Tipaz · Food Avenida · Tagum City</p>
+    <p class="copyright">© 2026 Basque Bloc Cheesecake</p>
+    <p class="questions footer-q"><a href="https://m.me/BasqueBlocPH" target="_blank" rel="noopener noreferrer">Questions? Message us on Messenger</a></p>
+  </footer>
+  <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+</body>
+</html>

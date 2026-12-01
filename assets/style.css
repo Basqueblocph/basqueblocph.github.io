@@ -409,3 +409,9 @@ dialog .toast{top:16px;bottom:auto;left:16px;right:80px;max-width:32rem}
   .feature-dek{margin:0 auto .45rem;font-size:.95rem}
   .cover-dots{left:auto;right:1rem;transform:none;bottom:.35rem}
 }
+
+/* Subtle Food Avenida order-ahead hint. Do not use on the cover slider. */
+.order-ahead-hint{margin:1rem auto 0;max-width:28rem;color:var(--cream);font-size:1rem;line-height:1.5;text-wrap:pretty;overflow-wrap:normal;word-break:normal;hyphens:manual}
+.order-ahead-hint a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.order-ahead-hint a:hover{color:#f2cda0}
+.nowrap{white-space:nowrap}
