@@ -160,3 +160,23 @@ footer img{height:30px;display:block;margin:0 auto 10px}
 @media(max-width:26rem){
   .cta .share-menu{left:0;right:0}
 }
+
+
+/* Phone/tablet: show all 4 people in the article hero. Text sits below the photo so it does not cover faces.
+   Desktop (≥900px) overlay hero is unchanged unless the viewport is a short landscape. */
+@media (max-width: 899px){
+  .hero{flex-direction:column;align-items:stretch;min-height:0;height:auto}
+  .hero-photo{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 50%}
+  .hero:before{display:none}
+  .hero .in{padding:22px 22px 28px;background:var(--forest)}
+}
+@media (max-width: 26rem){
+  .hero .in{padding:20px 16px 24px}
+}
+/* Short landscape, any width: text under the photo so it does not cover faces. */
+@media (max-height: 700px){
+  .hero{flex-direction:column;align-items:stretch;min-height:0;height:auto}
+  .hero-photo{position:relative;inset:auto;width:100%;height:36vh;max-height:200px;aspect-ratio:auto;object-fit:cover;object-position:50% 48%}
+  .hero:before{display:none}
+  .hero .in{padding:12px 22px 16px;background:var(--forest)}
+}
