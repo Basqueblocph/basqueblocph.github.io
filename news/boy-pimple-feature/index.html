@@ -59,6 +59,17 @@
         <h1>Boy Pimple takes a taste of <i>Basque Bloc</i></h1>
         <p class="dek">The vlogger featured our cheesecake in Tagum — and he went straight to the cream cheese.</p>
         <div class="meta">BASQUE BLOC CHEESECAKE · TAGUM CITY</div>
+        <div class="share" data-share>
+          <button type="button" class="share-btn" aria-haspopup="menu" aria-expanded="false">
+            <svg class="share-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+            Share
+          </button>
+          <div class="share-menu" role="menu" hidden>
+            <a class="share-item" role="menuitem" href="https://www.facebook.com/sharer/sharer.php?u=https://basqueblocph.github.io/news/boy-pimple-feature/" target="_blank" rel="noopener noreferrer">Share on Facebook</a>
+            <a class="share-item share-messenger" role="menuitem" href="fb-messenger://share?link=https%3A%2F%2Fbasqueblocph.github.io%2Fnews%2Fboy-pimple-feature%2F">Messenger</a>
+            <button type="button" class="share-item share-copy" role="menuitem">Copy link</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -107,7 +118,17 @@
       <p>Come say hello at <span class="nowrap">Stall #12</span>. Message us on Messenger, or share this story with someone who loves a creamy slice.</p>
       <div class="cta-actions">
         <a class="btn" href="https://m.me/BasqueBlocPH" target="_blank" rel="noopener noreferrer"><img class="msgr-icon" src="../../assets/messenger.png" width="20" height="20" alt="" aria-hidden="true">Message us on Messenger</a>
-        <a class="btn-ghost" href="https://www.facebook.com/sharer/sharer.php?u=https://basqueblocph.github.io/news/boy-pimple-feature/" target="_blank" rel="noopener noreferrer">Share on Facebook</a>
+        <div class="share" data-share>
+          <button type="button" class="share-btn" aria-haspopup="menu" aria-expanded="false">
+            <svg class="share-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+            Share
+          </button>
+          <div class="share-menu" role="menu" hidden>
+            <a class="share-item" role="menuitem" href="https://www.facebook.com/sharer/sharer.php?u=https://basqueblocph.github.io/news/boy-pimple-feature/" target="_blank" rel="noopener noreferrer">Share on Facebook</a>
+            <a class="share-item share-messenger" role="menuitem" href="fb-messenger://share?link=https%3A%2F%2Fbasqueblocph.github.io%2Fnews%2Fboy-pimple-feature%2F">Messenger</a>
+            <button type="button" class="share-item share-copy" role="menuitem">Copy link</button>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -116,5 +137,92 @@
     <a href="../../"><img src="../../assets/logo-white.png" alt="Back to Basque Bloc home" width="98" height="60"></a>
     © Basque Bloc Cheesecake · Tagum City
   </footer>
+  <p class="share-toast" id="share-toast" role="status" aria-live="polite" hidden>Link copied</p>
+  <script>
+  (function(){
+    var SHARE_URL = (document.querySelector('link[rel="canonical"]') || {}).href || 'https://basqueblocph.github.io/news/boy-pimple-feature/';
+    var TITLE = document.title;
+    var TEXT = (document.querySelector('meta[name="description"]') || {}).content || TITLE;
+    var toast = document.getElementById('share-toast');
+    var toastTimer;
+
+    function isMobile(){
+      return window.matchMedia('(pointer: coarse), (max-width: 52rem)').matches;
+    }
+    function closeAll(){
+      document.querySelectorAll('[data-share]').forEach(function(box){
+        var menu = box.querySelector('.share-menu');
+        var btn = box.querySelector('.share-btn');
+        if(menu) menu.hidden = true;
+        if(btn) btn.setAttribute('aria-expanded', 'false');
+      });
+    }
+    function openMenu(box){
+      closeAll();
+      var menu = box.querySelector('.share-menu');
+      var btn = box.querySelector('.share-btn');
+      var msgr = box.querySelector('.share-messenger');
+      if(msgr) msgr.hidden = !isMobile();
+      if(menu) menu.hidden = false;
+      if(btn) btn.setAttribute('aria-expanded', 'true');
+    }
+    function showToast(){
+      if(!toast) return;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function(){ toast.hidden = true; }, 2200);
+    }
+    function copyLink(){
+      function done(){ showToast(); closeAll(); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(SHARE_URL).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
+      function fallback(){
+        var area = document.createElement('textarea');
+        area.value = SHARE_URL;
+        area.setAttribute('readonly', '');
+        area.setAttribute('aria-hidden', 'true');
+        area.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;border:0;padding:0';
+        document.body.appendChild(area);
+        area.focus();
+        area.select();
+        var ok = false;
+        try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+        area.remove();
+        if(ok) done();
+      }
+    }
+
+    document.querySelectorAll('[data-share]').forEach(function(box){
+      var btn = box.querySelector('.share-btn');
+      var copy = box.querySelector('.share-copy');
+      btn.addEventListener('click', function(event){
+        event.stopPropagation();
+        if(typeof navigator.share === 'function'){
+          navigator.share({ title: TITLE, text: TEXT, url: SHARE_URL }).catch(function(err){
+            if(err && err.name === 'AbortError') return;
+            openMenu(box);
+          });
+          return;
+        }
+        if(btn.getAttribute('aria-expanded') === 'true') closeAll();
+        else openMenu(box);
+      });
+      if(copy) copy.addEventListener('click', function(event){
+        event.preventDefault();
+        copyLink();
+      });
+    });
+
+    document.addEventListener('click', function(event){
+      if(!event.target.closest('[data-share]')) closeAll();
+    });
+    document.addEventListener('keydown', function(event){
+      if(event.key === 'Escape') closeAll();
+    });
+  })();
+  </script>
 </body>
 </html>
