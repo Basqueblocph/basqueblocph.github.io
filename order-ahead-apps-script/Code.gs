@@ -3,7 +3,7 @@
  *
  * Receives a POST from https://basqueblocph.github.io/order/,
  * saves the payment screenshot to Drive, appends a row to the order sheet,
- * and emails Carlo. The website has no other backend.
+ * and emails both Donabelle and Carlo for every new order. The website has no other backend.
  *
  * Fill in CONFIG below, then follow DEPLOY.md. Do not deploy until Carlo approves
  * the Google sign-in. This file is the script only — it does nothing until deployed.
@@ -12,7 +12,11 @@
 const CONFIG = {
   SHEET_ID: 'PASTE_GOOGLE_SHEET_ID',
   FOLDER_ID: 'PASTE_DRIVE_FOLDER_ID',
-  NOTIFY_EMAIL: 'PASTE_GMAIL_ADDRESS',
+  // Both addresses receive every new-order alert.
+  NOTIFY_EMAILS: [
+    'dcastorabellana@gmail.com', // Donabelle Castor-Abellana
+    'abellanacarlojay@gmail.com', // Carlo
+  ],
   // Must match ORDER_SECRET in assets/order.js once you set one.
   SHARED_SECRET: 'PASTE_A_LONG_RANDOM_SECRET',
   TIMEZONE: 'Asia/Manila',
@@ -67,9 +71,19 @@ function doPost(e) {
 }
 
 function assertConfig_() {
-  if (!isSet_(CONFIG.SHEET_ID) || !isSet_(CONFIG.FOLDER_ID) || !isSet_(CONFIG.NOTIFY_EMAIL)) {
+  if (!isSet_(CONFIG.SHEET_ID) || !isSet_(CONFIG.FOLDER_ID) || !notifyList_().length) {
     throw new Error('The order service is not configured yet.');
   }
+}
+
+function notifyList_() {
+  const list = CONFIG.NOTIFY_EMAILS || [];
+  const out = [];
+  for (let i = 0; i < list.length; i++) {
+    const email = String(list[i] || '').trim();
+    if (email && email.indexOf('PASTE_') !== 0) out.push(email);
+  }
+  return out;
 }
 
 function isSet_(value) {
@@ -169,7 +183,7 @@ function sendEmail_(orderNumber, data, fileUrl, timestamp) {
     'This order is already on the Order Ahead sheet.',
   ];
   MailApp.sendEmail({
-    to: CONFIG.NOTIFY_EMAIL,
+    to: notifyList_().join(','),
     subject: subject,
     body: lines.join('\n'),
   });
@@ -183,8 +197,8 @@ function json_(obj) {
 
 /**
  * Optional: run this once in the Apps Script editor after filling CONFIG
- * to check that the sheet, folder, and email address are reachable.
- * It writes a test row and does not send a customer email.
+ * to check that the sheet, folder, and alert addresses are reachable.
+ * It does not send a customer email.
  */
 function testSetup() {
   assertConfig_();
@@ -192,5 +206,5 @@ function testSetup() {
   const folder = DriveApp.getFolderById(CONFIG.FOLDER_ID);
   Logger.log('Sheet: ' + sh.getParent().getName() + ' / ' + sh.getName());
   Logger.log('Folder: ' + folder.getName());
-  Logger.log('Notify: ' + CONFIG.NOTIFY_EMAIL);
+  Logger.log('Notify: ' + notifyList_().join(', '));
 }

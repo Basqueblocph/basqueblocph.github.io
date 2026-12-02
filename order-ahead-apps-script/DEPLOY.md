@@ -4,83 +4,93 @@ The public order page has no server of its own. When a customer taps **Place Ord
 
 - appends a row to a Google Sheet
 - saves the payment screenshot in a Drive folder (kept private)
-- emails Carlo’s Gmail for every order
+- emails **both** Donabelle Castor-Abellana (`dcastorabellana@gmail.com`) and Carlo (`abellanacarlojay@gmail.com`) for every new order
 - returns an order number, which the customer sees on screen
 
-**Do not deploy until Carlo approves the Google sign-in.** The website preview works without this, using a mock success response.
+**Do not deploy until Carlo approves the Google sign-in.** The website preview works without this, using a mock success response. `ORDER_ENDPOINT` in `assets/order.js` stays empty until the web app URL is ready.
 
 ## What Carlo must approve
 
-Carlo will be asked to sign in with Google and allow this script to:
+Carlo will be asked to sign in with Google (use **abellanacarlojay@gmail.com**, the account that should own the Sheet, the Drive folder, and the outgoing mail) and allow this script to:
 
-1. **Edit a Google Sheet** he chooses (the order log)
-2. **Save files in a Drive folder** he chooses (payment screenshots)
-3. **Send email from his Gmail** for each new order
+1. **Edit a Google Sheet** on his account (the order log)
+2. **Save files in a Drive folder** on his account (payment screenshots)
+3. **Send email from his Gmail** for each new order, to both `dcastorabellana@gmail.com` and `abellanacarlojay@gmail.com`
 
-He should also confirm the Gmail address that should receive the alerts. Nothing is deployed, and no orders are sent, until he says yes and someone follows the steps below.
+Nothing is deployed, and no orders are sent, until he says yes and someone follows the steps below.
 
-## 1. Prepare a Sheet and a Drive folder
+## Preferred route: clasp on the box
 
-Sign in to the Google account that should own the orders (Carlo’s Gmail).
+`clasp` (the Apps Script CLI) is installed at `/home/box/.local/bin/clasp` (v3.4.1). The project files live in this folder (`Code.gs`, `appsscript.json`). This is the most practical path on a headless box: Carlo approves a normal Google OAuth login, then the rest can be done from the command line.
 
-1. Create a Google Sheet named **Basque Bloc Order Ahead**. You can leave it empty. The script will add an `Orders` tab and a header row on the first real order.
-2. Open the Sheet and copy the ID from the URL:
-   `https://docs.google.com/spreadsheets/d/THIS_IS_THE_SHEET_ID/edit`
-3. In Google Drive, create a folder named **Basque Bloc Order Screenshots**.
-4. Open the folder and copy the ID from the URL:
-   `https://drive.google.com/drive/folders/THIS_IS_THE_FOLDER_ID`
+### Stop here until Carlo signs in
 
-Screenshots stay in this folder and are not made public. Carlo can open the link from the Sheet while signed in.
+From this folder, the next command is:
 
-## 2. Paste the script and fill in the config
+```bash
+export PATH="/home/box/.local/bin:$PATH"
+cd /workspace/basquebloc-site-article/site/order-ahead-apps-script
+clasp login --no-localhost
+```
 
-1. In the Sheet, go to **Extensions → Apps Script**.
-2. Delete any placeholder code and paste the contents of `Code.gs` from this folder.
-3. Fill in the `CONFIG` values at the top of `Code.gs`:
+`--no-localhost` prints a Google sign-in URL instead of opening a browser. Carlo should:
 
-   - `SHEET_ID` — the Sheet ID from step 1
-   - `FOLDER_ID` — the Drive folder ID from step 1
-   - `NOTIFY_EMAIL` — Carlo’s Gmail address
-   - `SHARED_SECRET` — a long random phrase, for example from a password manager
+1. Open that URL
+2. Sign in as **abellanacarlojay@gmail.com**
+3. Review and allow clasp to manage his Apps Script projects
+4. Paste the authorization code back into the terminal
 
-4. Save the script project (name it **Basque Bloc Order Ahead**).
-5. Optional but useful: run `testSetup` from the editor (the function dropdown, then Run). Google will prompt for permission the first time. Confirm the Sheet name, folder name, and email in **Executions** or the log.
+Do not start this command until Carlo is ready to approve the sign-in. Do not use any other Google account or a saved token from someone else.
 
-## 3. Deploy as a web app
+### After the login succeeds
 
-1. Click **Deploy → New deployment**.
-2. Click the gear next to **Select type** and choose **Web app**.
-3. Settings:
-   - **Description:** Order ahead intake
-   - **Execute as:** Me (Carlo’s account)
-   - **Who has access:** Anyone  
-     The public website must be able to send the form. The shared secret still has to match. Do not choose “Anyone with a Google account,” or customers without a Google login cannot place an order.
-4. Click **Deploy**.
-5. Review and **Allow** the Google permissions (Sheets, Drive, and Gmail). This is the sign-in Carlo must approve.
-6. Copy the **Web app URL**. It looks like:
-   `https://script.google.com/macros/s/…/exec`
+1. In Drive, while signed in as Carlo, create:
+   - a Google Sheet named **Basque Bloc Order Ahead**
+   - a Drive folder named **Basque Bloc Order Screenshots**
+2. Copy the IDs from the URLs:
+   - Sheet: `https://docs.google.com/spreadsheets/d/THIS_IS_THE_SHEET_ID/edit`
+   - Folder: `https://drive.google.com/drive/folders/THIS_IS_THE_FOLDER_ID`
+3. Put those IDs into `CONFIG.SHEET_ID` and `CONFIG.FOLDER_ID` in `Code.gs`.
+4. Set `CONFIG.SHARED_SECRET` to a long random phrase, and put the same value in `ORDER_SECRET` in `assets/order.js`. The alert addresses are already filled in and should be left as they are.
+5. Create the Apps Script project and push the code (this only happens after login):
 
-If you later change `Code.gs`, use **Deploy → Manage deployments → Edit → New version**, or the live URL will still run the old code.
+```bash
+export PATH="/home/box/.local/bin:$PATH"
+cd /workspace/basquebloc-site-article/site/order-ahead-apps-script
+clasp create --type standalone --title "Basque Bloc Order Ahead"
+clasp push --force
+clasp deploy -d "Order ahead intake"
+clasp deployments
+```
 
-## 4. Point the website at the script
+6. The deployment list includes a web app URL like `https://script.google.com/macros/s/…/exec`. If the first deploy is not shown as a web app, open the project with `clasp open` and use **Deploy → New deployment → Web app** once:
+   - **Execute as:** Me
+   - **Who has access:** Anyone
+7. Optional: in the Apps Script editor, run `testSetup` once to confirm the Sheet, folder, and both email addresses are reachable. Google may ask Carlo to allow Sheets, Drive, and Gmail the first time.
 
-1. Open `assets/order.js` in the website repo.
-2. Paste the web app URL into `ORDER_ENDPOINT`.
-3. Put the same secret from `Code.gs` into `ORDER_SECRET`.
-4. Save, then publish the website only after Carlo has approved the preview.
+## Fallback: paste into script.google.com
+
+If clasp is not used, Carlo can sign in at [script.google.com](https://script.google.com) as **abellanacarlojay@gmail.com**, create a project named **Basque Bloc Order Ahead**, paste `Code.gs`, add the `appsscript.json` scopes, fill in the Sheet and folder IDs, then **Deploy → New deployment → Web app** with the same settings as above.
+
+## Point the website at the script (after the URL exists)
+
+1. Paste the web app URL into `ORDER_ENDPOINT` in `assets/order.js`.
+2. Put the same secret from `Code.gs` into `ORDER_SECRET`.
+3. Do not merge to `main` or publish the site until a test order has been checked and Carlo says the page can go live.
 
 Until `ORDER_ENDPOINT` is filled in, the order page stays in preview mode and shows a mock order number. No row, file, or email is created.
 
-## 5. Test once, after deploy
+## Test once, after the endpoint is set
 
 1. Open the web app URL in a browser. You should see `{"ok":true,"service":"Basque Bloc order ahead"}`.
-2. After the website is pointed at the endpoint, place one real test order with a dummy screenshot and a ₱160 item.
+2. Place one test order on the order page (a dummy payment screenshot and a ₱160 item is enough).
 3. Check that:
-   - the page shows an order number such as `BB-20261201-001`
+   - the page shows an order number such as `BB-20261202-001`
    - a new row appears on the Sheet
    - the screenshot appears in the Drive folder
-   - Carlo’s Gmail receives the alert
+   - **both** `dcastorabellana@gmail.com` and `abellanacarlojay@gmail.com` receive the alert
 4. Delete the test row and test file if you do not want them in the log.
+5. Then merge `order-ahead` to `main` and publish, only with Carlo’s OK.
 
 ## Notes
 

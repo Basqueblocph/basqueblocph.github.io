@@ -1,0 +1,4 @@
+DEPLOY.md
+**/*.md
+.git/**
+.gitignore
